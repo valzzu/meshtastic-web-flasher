@@ -489,7 +489,8 @@ import {
   Upload,
   Usb,
 } from 'lucide-vue-next'
-import { formatBytes, useRockchipErase } from '~/composables/useRockchipErase'
+import { useRockchipErase } from '~/composables/useRockchipErase'
+import { formatBytes } from '~/utils/fileUtils'
 import { Storage, STORAGE_NAMES } from '~/utils/rockchip/rkusb'
 
 defineProps<{ embedded?: boolean }>()

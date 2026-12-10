@@ -10,6 +10,7 @@ import {
   STORAGE_NAMES,
   WRITE_LBA_CHUNK_SECTORS,
 } from '~/utils/rockchip/rkusb'
+import { formatBytes } from '~/utils/fileUtils'
 import { createDecompressedStream, detectCompression } from '~/utils/rockchip/imageStream'
 
 export interface RockchipDeviceInfo {
@@ -23,15 +24,6 @@ export interface RockchipDeviceInfo {
 export type FullFlashInfo = FlashInfo & { isEmmc: boolean, directLba: boolean }
 
 const SECTOR_SIZE = 512
-
-/** Format a byte count as a human-readable size (e.g. "16.0 GB"). */
-export function formatBytes(bytes: number): string {
-  if (!bytes) return '0 B'
-  const units = ['B', 'KB', 'MB', 'GB', 'TB']
-  const exp = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1)
-  const value = bytes / 1024 ** exp
-  return `${value.toFixed(exp === 0 ? 0 : 1)} ${units[exp]}`
-}
 
 function hex(value: number): string {
   return `0x${value.toString(16).padStart(4, '0')}`
